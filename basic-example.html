@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic AJAX User List - Course Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        #userList {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+        #userList li {
+            padding: 8px 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Basic HTML structure from the course -->
+    <h1>Users</h1>
+    <ul id="userList"></ul>
+
+    <script>
+        // Basic AJAX example - exactly as taught in the course transcript
+
+        // Capture the user list using DOM selector
+        const userList = document.querySelector('#userList');
+
+        // Create XMLHttpRequest object
+        const xhr = new XMLHttpRequest();
+
+        // Define callback for state changes
+        xhr.onreadystatechange = function() {
+            // Check if request is complete
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                // Check if response was successful (status 200)
+                if (xhr.status === 200) {
+                    // Parse the response text as JSON
+                    const userData = JSON.parse(xhr.responseText);
+
+                    // Loop through each user
+                    userData.forEach(user => {
+                        // Create li element
+                        const newUser = document.createElement('li');
+
+                        // Create text node with user name
+                        const newUserText = document.createTextNode(user.name);
+
+                        // Append text to li
+                        newUser.appendChild(newUserText);
+
+                        // Append li to user list
+                        userList.appendChild(newUser);
+                    });
+                } else {
+                    // Handle error
+                    console.log('There was a problem with the request');
+                }
+            }
+        };
+
+        // Open the request (GET method to JSONPlaceholder API)
+        xhr.open('GET', 'https://jsonplaceholder.typicode.com/users');
+
+        // Send the request
+        xhr.send();
+    </script>
+</body>
+</html>
